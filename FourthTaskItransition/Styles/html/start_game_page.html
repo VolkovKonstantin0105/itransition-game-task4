@@ -6,6 +6,7 @@
     <style>
         .style_paper {
             background-color: lavender;
+            background-image: radial-gradient(ellipse, lavender, snow);
             border-radius: 12px;
             cursor: pointer;
         }
@@ -25,14 +26,17 @@
 </head>
 <body>
     <div class="container">
-        <button type="button" class="style_stone">Выбрать</button>
-        <button type="button" class="style_sheath">Выбрать</button>
-        <button type="button" class="style_paper">Выбрать</button>
-        <div class="row">
-            <div class="col-md-4">Камень</div>
-            <div class="col-md-4">Ножницы</div>
-            <div class="col-md-4">Бумага</div>
-        </div>
+        <form method="post" action="/">
+            <button type="submit" class="style_stone" name="action" value="stone">Выбрать</button>
+            <button type="submit" class="style_sheath" name="action" value="sheath">Выбрать</button>
+            <button type="submit" class="style_paper" name="action" value="paper">Выбрать</button>
+            <div class="row">
+                <div class="col-md-4">Камень</div>
+                <div class="col-md-4">Ножницы</div>
+                <div class="col-md-4">Бумага</div>
+            </div>
+        </form>
+        <div>{{RESULT}}</div>
     </div>
 </body>
 </html>

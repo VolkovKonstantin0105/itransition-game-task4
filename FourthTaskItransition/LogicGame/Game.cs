@@ -2,37 +2,35 @@
 {
     public class Game
     {
-        private const int START_RESULT_VALUE = -1;
         private GameObjects _playerGameObject;
-        private Random _random = new Random();
-        private int _resultGame;
-        public Game(GameObjects gameObject) 
-        {
-            _playerGameObject = gameObject; 
-        }
+        private GameObjects _machinGameObject;
+        private Random _random = new();
 
-        public async Task<int> Play(HttpContext context)
-        {
-            int result = START_RESULT_VALUE;
-            var gameObject = GetRandomGameObject();
+        public Game() { }
 
-            if (gameObject == _playerGameObject)
+        public void SetPlayerObject(GameObjects obj) => _playerGameObject = obj;
+
+        public async Task<int> Play()
+        {
+            _machinGameObject = GetRandomGameObject();
+
+            if (_machinGameObject == _playerGameObject)
                 return 0;
-            if ((_playerGameObject == GameObjects.Stone && gameObject == GameObjects.Sheath)
-                || (_playerGameObject == GameObjects.Sheath && gameObject == GameObjects.Paper)
-                || (_playerGameObject == GameObjects.Paper && gameObject == GameObjects.Sheath))
-                return 1;
 
-            return result;
+            bool playerWins =
+                (_playerGameObject == GameObjects.Stone && _machinGameObject == GameObjects.Sheath) ||
+                (_playerGameObject == GameObjects.Sheath && _machinGameObject == GameObjects.Paper) ||
+                (_playerGameObject == GameObjects.Paper && _machinGameObject == GameObjects.Stone);
+
+            return playerWins ? 1 : -1;
         }
 
         private GameObjects GetRandomGameObject()
         {
             int value = _random.Next(0, 3);
-            GameObjects gameObject = (GameObjects)value;
-            return gameObject;
+            return (GameObjects)value;
         }
 
-        public int GetResultGame() => _resultGame;
+        public GameObjects GetMachineObject() => _machinGameObject;
     }
 }
