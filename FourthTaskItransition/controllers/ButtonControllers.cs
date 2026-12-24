@@ -1,31 +1,25 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using FourthTaskItransition.LogicGame;
-using System.Runtime.CompilerServices;
+﻿using FourthTaskItransition.LogicGame;
 
 namespace FourthTaskItransition.controllers
 {
-    public class ButtonControllers : Controller
+    public class ButtonControllers
     {
-        
-        public ButtonControllers()
-        {
-            
-        }
+        public ButtonControllers() { }
 
-        public async Task<GameObjects> GetPlayerObject(string? action)
+        public async Task<string> GetPlayerObject(string? action)
         {
             if (action == "stone")
             {
-                return GameObjects.Stone;
+                return "stone";
             }
             else if (action == "sheath")
             {
-                return GameObjects.Sheath;
+                return "sheath";
             }
-            else 
+            else
             {
-                return GameObjects.Paper;
-            }  
+                return "paper";
+            }
         }
     }
 }

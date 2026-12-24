@@ -2,13 +2,17 @@
 {
     public class Game
     {
-        private GameObjects _playerGameObject;
-        private GameObjects _machinGameObject;
+        private string _playerGameObject;
+        private string _machinGameObject;
         private Random _random = new();
+        private List<string> _gameObjects;
 
-        public Game() { }
+        public Game(List<string> objects)
+        {
+            _gameObjects = objects;
+        }
 
-        public void SetPlayerObject(GameObjects obj) => _playerGameObject = obj;
+        public void SetPlayerObject(string obj) => _playerGameObject = obj;
 
         public async Task<int> Play()
         {
@@ -18,19 +22,19 @@
                 return 0;
 
             bool playerWins =
-                (_playerGameObject == GameObjects.Stone && _machinGameObject == GameObjects.Sheath) ||
-                (_playerGameObject == GameObjects.Sheath && _machinGameObject == GameObjects.Paper) ||
-                (_playerGameObject == GameObjects.Paper && _machinGameObject == GameObjects.Stone);
+                (_playerGameObject == "stone" && _machinGameObject == "sheath") ||
+                (_playerGameObject == "sheath" && _machinGameObject == "paper") ||
+                (_playerGameObject == "paper" && _machinGameObject == "stone");
 
             return playerWins ? 1 : -1;
         }
 
-        private GameObjects GetRandomGameObject()
+        private string GetRandomGameObject()
         {
-            int value = _random.Next(0, 3);
-            return (GameObjects)value;
+            int value = _random.Next(0, _gameObjects.Count);
+            return _gameObjects[value];
         }
 
-        public GameObjects GetMachineObject() => _machinGameObject;
+        public string GetMachineObject() => _machinGameObject;
     }
 }

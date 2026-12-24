@@ -1,9 +1,11 @@
 using FourthTaskItransition.LogicGame;
-using System.Runtime.CompilerServices;
 using FourthTaskItransition.controllers;
-using Microsoft.AspNetCore.Mvc.ModelBinding;
 
-Game game = new();
+List<string> gameObjects = new List<string>()
+{
+    "stone", "sheath", "paper"
+};
+Game game = new(gameObjects);
 ButtonControllers buttonControllers = new ButtonControllers();
 
 var builder = WebApplication.CreateBuilder(args);
@@ -11,6 +13,8 @@ var app = builder.Build();
 
 app.MapGet("/", async (HttpContext context, IWebHostEnvironment env) => await LoadHtmlPage(context, ""));
 app.MapPost("/", async (HttpContext context) => await StartGameLogic(context));
+//app.MapGet("/settings", async (HttpContext context, IWebHostEnvironment env) => await LoadHtmlPage(context, "")); 
+
 app.Run();
 
 async Task StartGameLogic(HttpContext context)
@@ -23,15 +27,15 @@ async Task StartGameLogic(HttpContext context)
 
         var playerObject = await buttonControllers.GetPlayerObject(action);
 
-        game.SetPlayerObject(playerObject);   
+        game.SetPlayerObject(playerObject);
 
         int resultGame = await game.Play();
-        var machineObject = game.GetMachineObject();   
+        var machineObject = game.GetMachineObject();
 
         string resultGameText = "";
         resultGameText = GenerateResultGameText(resultGame, resultGameText);
 
-        await LoadHtmlPage(context, resultGameText + " Объект противника: " + machineObject.ToString());
+        await LoadHtmlPage(context, resultGameText + " Объект противника: " + machineObject);
     }
     catch (Exception ex)
     {
