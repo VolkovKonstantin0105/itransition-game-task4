@@ -1,6 +1,4 @@
-﻿using FourthTaskItransition.LogicGame;
-
-namespace FourthTaskItransition.controllers
+﻿namespace FourthTaskItransition.controllers
 {
     public class ButtonControllers
     {
@@ -8,18 +6,7 @@ namespace FourthTaskItransition.controllers
 
         public async Task<string> GetPlayerObject(string? action)
         {
-            if (action == "stone")
-            {
-                return "stone";
-            }
-            else if (action == "sheath")
-            {
-                return "sheath";
-            }
-            else
-            {
-                return "paper";
-            }
+            return action ?? "";
         }
     }
 }
