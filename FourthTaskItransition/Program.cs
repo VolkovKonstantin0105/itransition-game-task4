@@ -5,18 +5,37 @@ List<string> gameObjects = new List<string>()
 {
     "stone", "sheath", "paper"
 };
+string startPagePath = "C:\\Users\\Константин\\Desktop\\Itransition\\FourthTaskItransition\\FourthTaskItransition\\Styles\\html\\start_game_page.html";
+string settingsPagePath = "C:\\Users\\Константин\\Desktop\\Itransition\\FourthTaskItransition\\FourthTaskItransition\\Styles\\html\\start_game_page.html";
+
 Game game = new(gameObjects);
 ButtonControllers buttonControllers = new ButtonControllers();
 
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
 
-app.MapGet("/", async (HttpContext context, IWebHostEnvironment env) => await LoadHtmlPage(context, ""));
+app.MapGet("/", async (HttpContext context, IWebHostEnvironment env) => await LoadPage(context, "", startPagePath));
 app.MapPost("/", async (HttpContext context) => await StartGameLogic(context));
-//app.MapGet("/settings", async (HttpContext context, IWebHostEnvironment env) => await LoadHtmlPage(context, "")); 
+app.MapGet("/settings", async (HttpContext context, IWebHostEnvironment env) => await LoadPage(context, "", settingsPagePath)); 
+
 
 app.Run();
 
+async Task LoadPage(HttpContext context, string text, string path)
+{
+    var response = context.Response;
+    response.ContentType="text/html; charset=utf-8";
+    try
+    {
+        string html = await File.ReadAllTextAsync(path);
+        html = html.Replace("{{RESULT}}", text);
+        await response.WriteAsync(html);
+    }
+    catch (Exception ex)
+    {
+        await response.WriteAsync($"Error: {ex}");
+    }
+}
 async Task StartGameLogic(HttpContext context)
 {
     var response = context.Response;
@@ -35,26 +54,13 @@ async Task StartGameLogic(HttpContext context)
         string resultGameText = "";
         resultGameText = GenerateResultGameText(resultGame, resultGameText);
 
-        await LoadHtmlPage(context, resultGameText + " Объект противника: " + machineObject);
+        await LoadPage(context, resultGameText + " Объект противника: " + machineObject, startPagePath);
     }
     catch (Exception ex)
     {
         await response.WriteAsync($"Error: exception {ex}");
     }
 }
-
-async Task LoadHtmlPage(HttpContext context, string resultText)
-{
-    var response = context.Response;
-    response.ContentType = "text/html; charset=utf-8";
-    string pagePath = "C:\\Users\\Константин\\Desktop\\Itransition\\FourthTaskItransition\\FourthTaskItransition\\Styles\\html\\start_game_page.html";
-
-    string html = await File.ReadAllTextAsync(pagePath);
-    html = html.Replace("{{RESULT}}", resultText);
-
-    await response.WriteAsync(html);
-}
-
 string GenerateResultGameText(int resultGame, string resultGameText)
 {
     switch (resultGame)

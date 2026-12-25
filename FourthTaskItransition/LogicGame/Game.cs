@@ -36,5 +36,11 @@
         }
 
         public string GetMachineObject() => _machinGameObject;
+
+        public List<string> AddNewGameObjects()
+        {
+
+            return _gameObjects;
+        }
     }
 }
