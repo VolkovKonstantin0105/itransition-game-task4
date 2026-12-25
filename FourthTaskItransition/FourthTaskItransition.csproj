@@ -8,6 +8,9 @@
 
   <ItemGroup>
     <Folder Include="Styles\css\" />
+	<Content Include="Styles\**\*.*">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	</Content>
   </ItemGroup>
 
 </Project>
